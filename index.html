@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Click Map to Get Coordinates</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key="></script>
+    <style>
+        #map {
+            height: 70vh;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Click on the Map</h2>
+    <p id="coords">Click on the map to get coordinates.</p>
+    <div id="map"></div>
+
+    <script>
+        function initMap() {
+            const defaultLocation = { lat: 28.6139, lng: 77.2090 }; // e.g. New Delhi
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 5,
+                center: defaultLocation,
+            });
+
+            map.addListener("click", function (e) {
+                const lat = e.latLng.lat();
+                const lng = e.latLng.lng();
+                document.getElementById("coords").innerText = `Latitude: ${lat}, Longitude: ${lng}`;
+            });
+        }
+
+        window.onload = initMap;
+    </script>
+</body>
+
+</html>
